@@ -1,0 +1,52 @@
+<%- include('layouts/header'); %>
+<%- include('layouts/nav'); %>
+
+<h1>Service Request</h1>
+
+<form method="POST" action="/request" enctype="multipart/form-data">
+
+<label>Full Name</label>
+<input type="text" name="name"><br>
+
+<label>Student ID</label>
+<input type="text" name="studentId"><br>
+
+<label>Email</label>
+<input type="text" name="email"><br>
+
+<label>Program</label>
+<input type="text" name="program"><br>
+
+<label>Service Type</label>
+<select name="serviceType">
+    <option value="">Select</option>
+    <option value="ID Card">ID Card Replacement</option>
+    <option value="Letter">Enrollment Letter</option>
+    <option value="Support">Academic Support</option>
+</select><br>
+
+<label>Urgency</label>
+<div class="radio-group">
+  <label><input type="radio" name="urgency" value="high"> High</label>
+  <label><input type="radio" name="urgency" value="low"> Low</label>
+</div>
+
+<label>Description</label>
+<textarea name="description"></textarea><br>
+
+<label>Upload Student Card</label>
+<input type="file" name="studentCard"><br>
+
+<input type="submit" value="Submit">
+
+<p>
+<% if(typeof(errors) != 'undefined'){ %>
+    <% for(var error of errors){ %>
+        <h3><%= error.msg %></h3>
+    <% } %>
+<% } %>
+</p>
+
+</form>
+
+<%- include('layouts/footer'); %>

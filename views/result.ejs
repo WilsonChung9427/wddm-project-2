@@ -1,0 +1,30 @@
+<%- include('layouts/header'); %>
+<%- include('layouts/nav'); %>
+
+<div class="confirm-container">
+  <div class="confirm-card">
+    <h1>Request Submitted ✅</h1>
+
+    <div class="confirm-grid">
+      <p><strong>Request #:</strong> <%= data.requestNumber %></p>
+      <p><strong>Name:</strong> <%= data.name %></p>
+      <p><strong>Student ID:</strong> <%= data.studentId %></p>
+      <p><strong>Email:</strong> <%= data.email %></p>
+      <p><strong>Program:</strong> <%= data.program %></p>
+      <p><strong>Service:</strong> <%= data.serviceType %></p>
+      <p><strong>Urgency:</strong> <%= data.urgency %></p>
+      <p><strong>Response Time:</strong> <%= data.responseTime %></p>
+      <p><strong>Fee:</strong> $<%= data.fee %></p>
+      <p><strong>Date:</strong> <%= data.date %></p>
+    </div>
+
+    <div class="image-section">
+      <h3>Uploaded Student Card</h3>
+      <img src="/uploads/<%= data.fileName %>" alt="Student Card">
+    </div>
+
+    <a href="/" class="btn">Finish / Back to Home</a>
+  </div>
+</div>
+
+<%- include('layouts/footer'); %>
